@@ -1,10 +1,11 @@
 # Dependencies
 node_modules/
 
-# Environment variables (keep .env.example tracked)
+# Environment variables (keep .env.example and public .env.production tracked)
 .env
 .env.*
 !.env.example
+!.env.production
 
 # Build outputs
 dist/
