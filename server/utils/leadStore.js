@@ -53,6 +53,7 @@ export async function createLead(payload) {
     budgetTier: payload.budgetTier,
     leadStatus: payload.leadStatus,
     nextFollowUpDate: payload.nextFollowUpDate ? new Date(payload.nextFollowUpDate).toISOString() : null,
+    meetingTime: payload.meetingTime || '',
     bdaName: payload.bdaName || 'BDA Team',
     quickNote: payload.quickNote || '',
     followUpLogs: (payload.followUpLogs || []).map((log) => ({
@@ -74,6 +75,7 @@ export async function addFollowUpLog(id, logEntry, newStatus, nextFollowUpDate) 
     if (!lead) return null;
     lead.leadStatus = newStatus;
     lead.nextFollowUpDate = nextFollowUpDate ? new Date(nextFollowUpDate) : null;
+    lead.meetingTime = logEntry.meetingTime || '';
     if (logEntry.note) {
       lead.quickNote = logEntry.note;
     }
@@ -89,6 +91,7 @@ export async function addFollowUpLog(id, logEntry, newStatus, nextFollowUpDate) 
   const now = new Date().toISOString();
   leads[idx].leadStatus = newStatus;
   leads[idx].nextFollowUpDate = nextFollowUpDate ? new Date(nextFollowUpDate).toISOString() : null;
+  leads[idx].meetingTime = logEntry.meetingTime || '';
   if (logEntry.note) {
     leads[idx].quickNote = logEntry.note;
   }

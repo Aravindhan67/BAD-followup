@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import {
   formatShortDate,
+  formatTime12h,
   getFollowUpUrgency,
   formatPhoneForWhatsApp,
 } from '../utils/dateHelpers.js';
@@ -59,11 +60,14 @@ export function LeadCard({ lead, onOpenFollowUp, onDelete }) {
             </span>
           )}
           {urgency === 'today' && (
-            <span className="urgency-pill pill-today">Due Today</span>
+            <span className="urgency-pill pill-today">
+              Due Today{lead.meetingTime ? ` • ${formatTime12h(lead.meetingTime)}` : ''}
+            </span>
           )}
           {urgency === 'upcoming' && (
             <span className="urgency-pill pill-upcoming">
               <Calendar size={12} /> {formatShortDate(lead.nextFollowUpDate)}
+              {lead.meetingTime ? ` • ${formatTime12h(lead.meetingTime)}` : ''}
             </span>
           )}
           {urgency === 'none' && (

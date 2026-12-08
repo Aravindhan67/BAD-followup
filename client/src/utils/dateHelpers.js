@@ -22,6 +22,17 @@ export function formatShortDate(dateValue) {
   });
 }
 
+export function formatTime12h(timeValue) {
+  if (!timeValue) return '';
+  const [hStr, mStr] = String(timeValue).split(':');
+  const h = Number(hStr);
+  const m = Number(mStr);
+  if (Number.isNaN(h) || Number.isNaN(m)) return timeValue;
+  const period = h >= 12 ? 'PM' : 'AM';
+  const hour12 = h % 12 || 12;
+  return `${hour12}:${String(m).padStart(2, '0')} ${period}`;
+}
+
 export function getFollowUpUrgency(dateValue, leadStatus) {
   const terminal = ['Closed Won', 'Closed Lost', 'Not Interested'];
   if (terminal.includes(leadStatus) || !dateValue) return 'none';

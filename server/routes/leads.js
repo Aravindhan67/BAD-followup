@@ -146,6 +146,7 @@ router.post('/', async (req, res, next) => {
       budgetTier,
       leadStatus,
       nextFollowUpDate,
+      meetingTime = '',
       bdaName = 'BDA Team',
       quickNote = '',
     } = req.body;
@@ -186,11 +187,17 @@ router.post('/', async (req, res, next) => {
     const effectiveBdaName =
       req.user.role === 'admin' && bdaName?.trim() ? bdaName.trim() : req.user.name;
 
+    const effectiveMeetingTime =
+      leadStatus === 'Client Meeting' || leadStatus === 'Demo Scheduled'
+        ? String(meetingTime || '').trim()
+        : '';
+
     const initialLog = {
       outcome: leadStatus,
       note: quickNote.trim(),
       bdaName: effectiveBdaName,
       nextFollowUpDate: nextFollowUpDate || null,
+      meetingTime: effectiveMeetingTime,
       loggedAt: new Date(),
     };
 
@@ -203,6 +210,7 @@ router.post('/', async (req, res, next) => {
       budgetTier,
       leadStatus,
       nextFollowUpDate: nextFollowUpDate || null,
+      meetingTime: effectiveMeetingTime,
       bdaName: effectiveBdaName,
       quickNote: quickNote.trim(),
       followUpLogs: [initialLog],
@@ -217,7 +225,13 @@ router.post('/', async (req, res, next) => {
 // PATCH /api/leads/:id/followup - 1-tap post-call follow-up log
 router.patch('/:id/followup', async (req, res, next) => {
   try {
-    const { outcome, note = '', nextFollowUpDate, bdaName = 'BDA Team' } = req.body;
+    const {
+      outcome,
+      note = '',
+      nextFollowUpDate,
+      meetingTime = '',
+      bdaName = 'BDA Team',
+    } = req.body;
 
     if (!LEAD_STATUSES.includes(outcome)) {
       return res.status(400).json({ error: 'Please select a valid Outcome / Status.' });
@@ -228,6 +242,11 @@ router.patch('/:id/followup', async (req, res, next) => {
       });
     }
 
+    const effectiveMeetingTime =
+      outcome === 'Client Meeting' || outcome === 'Demo Scheduled'
+        ? String(meetingTime || '').trim()
+        : '';
+
     const updated = await addFollowUpLog(
       req.params.id,
       {
@@ -235,6 +254,7 @@ router.patch('/:id/followup', async (req, res, next) => {
         note: note.trim(),
         bdaName: req.user.name || bdaName.trim() || 'BDA Team',
         nextFollowUpDate: nextFollowUpDate || null,
+        meetingTime: effectiveMeetingTime,
       },
       outcome,
       nextFollowUpDate || null

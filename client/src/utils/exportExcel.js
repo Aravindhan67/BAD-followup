@@ -21,6 +21,7 @@ export function exportLeadsToExcel(leads, filenamePrefix = 'bda-leads') {
     'Budget Tier': lead.budgetTier || '',
     'Lead Status': lead.leadStatus || '',
     'Next Follow-up Date': formatExcelDate(lead.nextFollowUpDate),
+    'Meeting Time': lead.meetingTime || '',
     'BDA Name': lead.bdaName || '',
     'Quick Note': lead.quickNote || '',
     'Total Calls': lead.followUpLogs?.length || 0,

@@ -54,6 +54,11 @@ const followUpLogSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+    meetingTime: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     loggedAt: {
       type: Date,
       default: Date.now,
@@ -102,6 +107,11 @@ const leadSchema = new mongoose.Schema(
     nextFollowUpDate: {
       type: Date,
       default: null,
+    },
+    meetingTime: {
+      type: String,
+      trim: true,
+      default: '',
     },
     bdaName: {
       type: String,

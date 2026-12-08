@@ -19,7 +19,7 @@ import {
   toggleAdminUser,
   reassignLead,
 } from '../api/leadsApi.js';
-import { formatShortDate } from '../utils/dateHelpers.js';
+import { formatShortDate, formatTime12h } from '../utils/dateHelpers.js';
 import { exportLeadsToExcel } from '../utils/exportExcel.js';
 
 export function AdminPanel({ currentUser, onLeadsChanged }) {
@@ -330,7 +330,9 @@ export function AdminPanel({ currentUser, onLeadsChanged }) {
                       <div className="muted-text">
                         {lead.serviceNeeded} • {lead.budgetTier}
                         {lead.nextFollowUpDate
-                          ? ` • Next Follow-up: ${formatShortDate(lead.nextFollowUpDate)}`
+                          ? ` • Next Follow-up: ${formatShortDate(lead.nextFollowUpDate)}${
+                              lead.meetingTime ? ` (${formatTime12h(lead.meetingTime)})` : ''
+                            }`
                           : ''}
                       </div>
                       {lead.quickNote && <div className="emp-lead-note">“{lead.quickNote}”</div>}

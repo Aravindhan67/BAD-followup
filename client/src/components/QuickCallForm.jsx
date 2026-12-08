@@ -4,6 +4,7 @@ import { useVoiceInput } from '../hooks/useVoiceInput.js';
 import { addDaysInputValue } from '../utils/dateHelpers.js';
 
 const TERMINAL_STATUSES = ['Closed Won', 'Closed Lost', 'Not Interested'];
+const MEETING_STATUSES = ['Client Meeting', 'Demo Scheduled'];
 
 export function QuickCallForm({ meta, bdaName, onBdaNameChange, onSubmit, isSubmitting }) {
   const [clientName, setClientName] = useState('');
@@ -16,6 +17,7 @@ export function QuickCallForm({ meta, bdaName, onBdaNameChange, onSubmit, isSubm
   );
   const [leadStatus, setLeadStatus] = useState('Interested');
   const [nextFollowUpDate, setNextFollowUpDate] = useState(() => addDaysInputValue(1));
+  const [meetingTime, setMeetingTime] = useState('11:00');
   const [quickNote, setQuickNote] = useState('');
   const [company, setCompany] = useState('');
   const [showOptional, setShowOptional] = useState(false);
@@ -29,6 +31,7 @@ export function QuickCallForm({ meta, bdaName, onBdaNameChange, onSubmit, isSubm
   });
 
   const isTerminal = TERMINAL_STATUSES.includes(leadStatus);
+  const needsMeetingTime = MEETING_STATUSES.includes(leadStatus);
 
   const completedMandatory = [
     clientName.trim(),
@@ -78,6 +81,7 @@ export function QuickCallForm({ meta, bdaName, onBdaNameChange, onSubmit, isSubm
         budgetTier,
         leadStatus,
         nextFollowUpDate: isTerminal ? null : nextFollowUpDate,
+        meetingTime: needsMeetingTime ? meetingTime : '',
         bdaName: bdaName.trim() || 'BDA Team',
         quickNote: quickNote.trim(),
       });
@@ -211,7 +215,8 @@ export function QuickCallForm({ meta, bdaName, onBdaNameChange, onSubmit, isSubm
         {!isTerminal && (
           <div className="field-group">
             <label htmlFor="nextFollowUpDate">
-              5. Next Follow-up Date <span className="req">*</span>
+              5. {needsMeetingTime ? 'Meeting Date & Time' : 'Next Follow-up Date'}{' '}
+              <span className="req">*</span>
             </label>
             <div className="quick-date-row">
               <button
@@ -250,6 +255,38 @@ export function QuickCallForm({ meta, bdaName, onBdaNameChange, onSubmit, isSubm
               onChange={(e) => setNextFollowUpDate(e.target.value)}
               required={!isTerminal}
             />
+
+            {needsMeetingTime && (
+              <div className="field-group" style={{ marginTop: 8 }}>
+                <label htmlFor="meetingTime">
+                  Meeting Time <span className="req">*</span>
+                </label>
+                <div className="quick-date-row">
+                  {[
+                    { label: '11:00 AM', val: '11:00' },
+                    { label: '2:00 PM', val: '14:00' },
+                    { label: '4:00 PM', val: '16:00' },
+                    { label: '6:00 PM', val: '18:00' },
+                  ].map((slot) => (
+                    <button
+                      key={slot.val}
+                      type="button"
+                      className={`date-chip ${meetingTime === slot.val ? 'active' : ''}`}
+                      onClick={() => setMeetingTime(slot.val)}
+                    >
+                      {slot.label}
+                    </button>
+                  ))}
+                </div>
+                <input
+                  id="meetingTime"
+                  type="time"
+                  value={meetingTime}
+                  onChange={(e) => setMeetingTime(e.target.value)}
+                  required
+                />
+              </div>
+            )}
           </div>
         )}
 
