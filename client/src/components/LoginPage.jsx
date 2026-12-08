@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Lock, Mail, LogIn, ShieldCheck, UserCheck } from 'lucide-react';
+import { Lock, Mail, LogIn } from 'lucide-react';
 import { loginUser } from '../api/leadsApi.js';
 
 export function LoginPage({ onLoginSuccess }) {
@@ -20,12 +20,6 @@ export function LoginPage({ onLoginSuccess }) {
     } finally {
       setLoading(false);
     }
-  }
-
-  function fillDemo(demoEmail, demoPass) {
-    setEmail(demoEmail);
-    setPassword(demoPass);
-    setError('');
   }
 
   return (
@@ -79,28 +73,6 @@ export function LoginPage({ onLoginSuccess }) {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
-
-        <div className="demo-box">
-          <p className="demo-title">Default Starter Accounts (tap to fill):</p>
-          <div className="demo-buttons">
-            <button
-              type="button"
-              className="demo-pill"
-              onClick={() => fillDemo('admin@jacmedia.com', 'admin123')}
-            >
-              <ShieldCheck size={14} />
-              Admin: admin@jacmedia.com
-            </button>
-            <button
-              type="button"
-              className="demo-pill"
-              onClick={() => fillDemo('priya@jacmedia.com', 'bda123')}
-            >
-              <UserCheck size={14} />
-              BDA: priya@jacmedia.com
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );
