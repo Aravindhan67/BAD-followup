@@ -15,24 +15,25 @@ dotenv.config({ path: path.join(__dirname, '.env') });
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-const allowedOrigins = [
-  'http://localhost:5173',
-  'https://bad-followup.vercel.app',
-  'https://followup.jacmedialand.com',
-  ...(process.env.CLIENT_URL ? [process.env.CLIENT_URL] : []),
-];
+const corsOptions = {
+  origin(origin, callback) {
+    if (!origin) return callback(null, true);
+    const isAllowed =
+      origin.startsWith('http://localhost:') ||
+      origin.startsWith('http://127.0.0.1:') ||
+      origin.endsWith('.vercel.app') ||
+      origin.endsWith('.jacmedialand.com') ||
+      origin === 'https://jacmedialand.com' ||
+      (process.env.CLIENT_URL && origin === process.env.CLIENT_URL);
+    return callback(null, isAllowed);
+  },
+  methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 204,
+};
 
-app.use(
-  cors({
-    origin(origin, callback) {
-      // Allow requests with no origin (curl, mobile apps, Render health checks) or allowed origins
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(new Error(`CORS blocked for origin: ${origin}`));
-    },
-  })
-);
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(express.json());
 
 app.get('/api/health', (_req, res) => {
