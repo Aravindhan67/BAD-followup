@@ -49,6 +49,7 @@ export async function createLead(payload) {
     contact: payload.contact,
     company: payload.company || '',
     serviceNeeded: payload.serviceNeeded,
+    servicesNeeded: payload.servicesNeeded || [],
     budgetTier: payload.budgetTier,
     leadStatus: payload.leadStatus,
     nextFollowUpDate: payload.nextFollowUpDate ? new Date(payload.nextFollowUpDate).toISOString() : null,

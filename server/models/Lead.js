@@ -81,8 +81,13 @@ const leadSchema = new mongoose.Schema(
     },
     serviceNeeded: {
       type: String,
+      required: [true, 'At least one Service Needed is required'],
+      trim: true,
+    },
+    servicesNeeded: {
+      type: [String],
       enum: SERVICES,
-      required: [true, 'Service Needed is required'],
+      default: [],
     },
     budgetTier: {
       type: String,

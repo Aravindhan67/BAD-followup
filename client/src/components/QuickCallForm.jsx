@@ -8,7 +8,9 @@ const TERMINAL_STATUSES = ['Closed Won', 'Closed Lost', 'Not Interested'];
 export function QuickCallForm({ meta, bdaName, onBdaNameChange, onSubmit, isSubmitting }) {
   const [clientName, setClientName] = useState('');
   const [contact, setContact] = useState('');
-  const [serviceNeeded, setServiceNeeded] = useState(meta.services[0] || 'Web Development');
+  const [selectedServices, setSelectedServices] = useState([
+    meta.services[0] || 'Web Development',
+  ]);
   const [budgetTier, setBudgetTier] = useState(meta.budgetTiers[1] || '₹15k – ₹50k');
   const [leadStatus, setLeadStatus] = useState('Interested');
   const [nextFollowUpDate, setNextFollowUpDate] = useState(() => addDaysInputValue(1));
@@ -29,10 +31,18 @@ export function QuickCallForm({ meta, bdaName, onBdaNameChange, onSubmit, isSubm
   const completedMandatory = [
     clientName.trim(),
     contact.trim(),
-    serviceNeeded && budgetTier,
+    selectedServices.length > 0 && budgetTier,
     leadStatus,
     isTerminal || nextFollowUpDate,
   ].filter(Boolean).length;
+
+  function toggleService(service) {
+    setSelectedServices((prev) =>
+      prev.includes(service)
+        ? prev.filter((item) => item !== service)
+        : [...prev, service]
+    );
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -47,6 +57,10 @@ export function QuickCallForm({ meta, bdaName, onBdaNameChange, onSubmit, isSubm
       setError('Contact (Phone or Email) is required.');
       return;
     }
+    if (selectedServices.length === 0) {
+      setError('Please select at least one Service Needed.');
+      return;
+    }
     if (!isTerminal && !nextFollowUpDate) {
       setError('Please pick a Next Follow-up Date.');
       return;
@@ -57,7 +71,8 @@ export function QuickCallForm({ meta, bdaName, onBdaNameChange, onSubmit, isSubm
         clientName: clientName.trim(),
         contact: contact.trim(),
         company: company.trim(),
-        serviceNeeded,
+        serviceNeeded: selectedServices.join(', '),
+        servicesNeeded: selectedServices,
         budgetTier,
         leadStatus,
         nextFollowUpDate: isTerminal ? null : nextFollowUpDate,
@@ -69,6 +84,7 @@ export function QuickCallForm({ meta, bdaName, onBdaNameChange, onSubmit, isSubm
       setContact('');
       setCompany('');
       setQuickNote('');
+      setSelectedServices([meta.services[0] || 'Web Development']);
       setLeadStatus('Interested');
       setNextFollowUpDate(addDaysInputValue(1));
       setSuccessMsg('Logged in seconds! Ready for the next call.');
@@ -125,41 +141,48 @@ export function QuickCallForm({ meta, bdaName, onBdaNameChange, onSubmit, isSubm
           />
         </div>
 
-        {/* 3. Requirement & Budget (Dropdowns) */}
-        <div className="field-row">
-          <div className="field-group">
-            <label htmlFor="serviceNeeded">
-              3a. Service Needed <span className="req">*</span>
+        {/* 3a. Services Needed (Multi-select chips) */}
+        <div className="field-group">
+          <div className="label-row">
+            <label>
+              3a. Services Needed <span className="req">*</span>
             </label>
-            <select
-              id="serviceNeeded"
-              value={serviceNeeded}
-              onChange={(e) => setServiceNeeded(e.target.value)}
-            >
-              {meta.services.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
+            <span className="muted-text">{selectedServices.length} selected</span>
           </div>
+          <div className="chip-grid" role="group" aria-label="Services Needed">
+            {meta.services.map((service) => {
+              const active = selectedServices.includes(service);
+              return (
+                <button
+                  key={service}
+                  type="button"
+                  className={`chip ${active ? 'chip-selected' : ''}`}
+                  onClick={() => toggleService(service)}
+                >
+                  {active && <Check size={14} />}
+                  {service}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-          <div className="field-group">
-            <label htmlFor="budgetTier">
-              3b. Budget Tier <span className="req">*</span>
-            </label>
-            <select
-              id="budgetTier"
-              value={budgetTier}
-              onChange={(e) => setBudgetTier(e.target.value)}
-            >
-              {meta.budgetTiers.map((b) => (
-                <option key={b} value={b}>
-                  {b}
-                </option>
-              ))}
-            </select>
-          </div>
+        {/* 3b. Budget Tier */}
+        <div className="field-group">
+          <label htmlFor="budgetTier">
+            3b. Budget Tier <span className="req">*</span>
+          </label>
+          <select
+            id="budgetTier"
+            value={budgetTier}
+            onChange={(e) => setBudgetTier(e.target.value)}
+          >
+            {meta.budgetTiers.map((b) => (
+              <option key={b} value={b}>
+                {b}
+              </option>
+            ))}
+          </select>
         </div>
 
         {/* 4. Lead Status / Outcome (1-Tap Chips) */}

@@ -142,12 +142,21 @@ router.post('/', async (req, res, next) => {
       contact,
       company = '',
       serviceNeeded,
+      servicesNeeded,
       budgetTier,
       leadStatus,
       nextFollowUpDate,
       bdaName = 'BDA Team',
       quickNote = '',
     } = req.body;
+
+    // Support both multi-select array (servicesNeeded) and single string (serviceNeeded)
+    const rawServices = Array.isArray(servicesNeeded)
+      ? servicesNeeded
+      : typeof serviceNeeded === 'string' && serviceNeeded.trim()
+      ? serviceNeeded.split(',').map((s) => s.trim()).filter(Boolean)
+      : [];
+    const uniqueServices = Array.from(new Set(rawServices));
 
     // Enforce 5 mandatory fields
     if (!clientName?.trim()) {
@@ -156,8 +165,11 @@ router.post('/', async (req, res, next) => {
     if (!contact?.trim()) {
       return res.status(400).json({ error: 'Contact (Phone or Email) is required.' });
     }
-    if (!SERVICES.includes(serviceNeeded)) {
-      return res.status(400).json({ error: 'Please select a valid Service Needed.' });
+    if (
+      uniqueServices.length === 0 ||
+      uniqueServices.some((s) => !SERVICES.includes(s))
+    ) {
+      return res.status(400).json({ error: 'Please select at least one valid Service Needed.' });
     }
     if (!BUDGET_TIERS.includes(budgetTier)) {
       return res.status(400).json({ error: 'Please select a valid Budget Tier.' });
@@ -186,7 +198,8 @@ router.post('/', async (req, res, next) => {
       clientName: clientName.trim(),
       contact: contact.trim(),
       company: company.trim(),
-      serviceNeeded,
+      serviceNeeded: uniqueServices.join(', '),
+      servicesNeeded: uniqueServices,
       budgetTier,
       leadStatus,
       nextFollowUpDate: nextFollowUpDate || null,
