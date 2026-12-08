@@ -11,7 +11,9 @@ export function QuickCallForm({ meta, bdaName, onBdaNameChange, onSubmit, isSubm
   const [selectedServices, setSelectedServices] = useState([
     meta.services[0] || 'Web Development',
   ]);
-  const [budgetTier, setBudgetTier] = useState(meta.budgetTiers[1] || '₹15k – ₹50k');
+  const [budgetTier, setBudgetTier] = useState(
+    meta.budgetTiers[1] || 'Pro Plan (₹19,999)'
+  );
   const [leadStatus, setLeadStatus] = useState('Interested');
   const [nextFollowUpDate, setNextFollowUpDate] = useState(() => addDaysInputValue(1));
   const [quickNote, setQuickNote] = useState('');

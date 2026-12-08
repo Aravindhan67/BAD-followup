@@ -41,10 +41,10 @@ const DEFAULT_META = {
     'Other',
   ],
   budgetTiers: [
-    'Under ₹15k',
-    '₹15k – ₹50k',
-    '₹50k – ₹1.5L',
-    '₹1.5L+',
+    'Basic Plan (₹9,999)',
+    'Pro Plan (₹19,999)',
+    'Premium Plan (₹34,999)',
+    'Custom / Combo (₹35k+)',
     'Not Disclosed',
   ],
   leadStatuses: [
