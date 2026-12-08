@@ -20,6 +20,8 @@ const STATUS_BADGE_MAP = {
   Interested: 'badge-indigo',
   'Call Back': 'badge-amber',
   'No Answer': 'badge-slate',
+  'Client Meeting': 'badge-blue',
+  'Demo Scheduled': 'badge-indigo',
   'Proposal Sent': 'badge-blue',
   'Not Interested': 'badge-muted',
   'Closed Won': 'badge-emerald',

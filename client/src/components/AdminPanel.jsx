@@ -248,6 +248,8 @@ export function AdminPanel({ currentUser, onLeadsChanged }) {
                   <option value="Interested">Interested</option>
                   <option value="Call Back">Call Back</option>
                   <option value="No Answer">No Answer</option>
+                  <option value="Client Meeting">Client Meeting</option>
+                  <option value="Demo Scheduled">Demo Scheduled</option>
                   <option value="Proposal Sent">Proposal Sent</option>
                   <option value="Not Interested">Not Interested</option>
                   <option value="Closed Won">Closed Won</option>
