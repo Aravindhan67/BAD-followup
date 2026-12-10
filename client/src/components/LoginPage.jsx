@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Lock, Mail, LogIn } from 'lucide-react';
+import { Lock, Mail, LogIn, Eye, EyeOff } from 'lucide-react';
 import { loginUser } from '../api/leadsApi.js';
 
 export function LoginPage({ onLoginSuccess }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -27,14 +28,19 @@ export function LoginPage({ onLoginSuccess }) {
       <div className="login-card">
         <div className="login-brand-hero">
           <img src="/logo.jpg" alt="JAC MediaLand" className="login-logo-img" />
-          <p className="login-subtitle">BDA QuickLog • Sign in to log calls &amp; follow-ups</p>
+          <p className="login-subtitle">BDA QuickLog • Follow-up &amp; Lead Tracker</p>
+        </div>
+
+        <div className="login-heading">
+          <h2>Sign in to your account</h2>
+          <p>Enter your work email and password to continue</p>
         </div>
 
         <form onSubmit={handleSubmit} className="quick-form">
           <div className="field-group">
             <label htmlFor="loginEmail">Work Email</label>
             <div className="input-with-icon">
-              <Mail size={16} />
+              <Mail size={16} className="input-icon-left" />
               <input
                 id="loginEmail"
                 type="email"
@@ -50,16 +56,25 @@ export function LoginPage({ onLoginSuccess }) {
           <div className="field-group">
             <label htmlFor="loginPassword">Password</label>
             <div className="input-with-icon">
-              <Lock size={16} />
+              <Lock size={16} className="input-icon-left" />
               <input
                 id="loginPassword"
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 autoComplete="current-password"
               />
+              <button
+                type="button"
+                className="eye-toggle-btn"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                title={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+              </button>
             </div>
           </div>
 
@@ -70,6 +85,10 @@ export function LoginPage({ onLoginSuccess }) {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
+
+        <div className="login-footer-note">
+          4-hour secure session • JAC MediaLand
+        </div>
       </div>
     </div>
   );
