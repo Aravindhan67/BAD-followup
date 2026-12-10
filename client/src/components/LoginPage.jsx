@@ -25,12 +25,9 @@ export function LoginPage({ onLoginSuccess }) {
   return (
     <div className="login-page">
       <div className="login-card">
-        <div className="login-brand">
-          <div className="brand-mark">30s</div>
-          <div>
-            <h1>BDA QuickLog</h1>
-            <p>Sign in to log calls &amp; manage follow-ups</p>
-          </div>
+        <div className="login-brand-hero">
+          <img src="/logo.jpg" alt="JAC MediaLand" className="login-logo-img" />
+          <p className="login-subtitle">BDA QuickLog • Sign in to log calls &amp; follow-ups</p>
         </div>
 
         <form onSubmit={handleSubmit} className="quick-form">

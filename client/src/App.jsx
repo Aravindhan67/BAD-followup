@@ -194,9 +194,9 @@ export default function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <div className="brand">
-            <div className="brand-mark">30s</div>
+            <img src="/logo.jpg" alt="JAC MediaLand" className="brand-logo" />
             <div>
-              <h1>BDA QuickLog</h1>
+              <h1>JAC MediaLand</h1>
               <p>
                 Signed in as <strong>{user.name}</strong> ({user.role.toUpperCase()})
               </p>

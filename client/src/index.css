@@ -1,12 +1,12 @@
 :root {
-  --bg: #f1f5f9;
+  --bg: #f4f4f5;
   --surface: #ffffff;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --muted: #64748b;
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --primary-soft: #eef2ff;
+  --border: #e4e4e7;
+  --text: #09090b;
+  --muted: #52525b;
+  --primary: #111111;
+  --primary-hover: #27272a;
+  --primary-soft: #f4f4f5;
   --danger: #dc2626;
   --danger-soft: #fef2f2;
   --emerald: #059669;
@@ -14,7 +14,7 @@
   --amber: #d97706;
   --amber-soft: #fffbeb;
   --radius: 14px;
-  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 * {
@@ -42,10 +42,11 @@ textarea {
   flex-direction: column;
 }
 
-/* Topbar */
+/* Topbar — JAC MediaLand Black & White */
 .topbar {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: #050505;
+  color: #ffffff;
+  border-bottom: 1px solid #27272a;
   position: sticky;
   top: 0;
   z-index: 20;
@@ -54,7 +55,7 @@ textarea {
 .topbar-inner {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 12px 16px;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -67,35 +68,50 @@ textarea {
   gap: 12px;
 }
 
-.brand-mark {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--primary);
-  color: #fff;
-  font-weight: 800;
-  font-size: 14px;
-  display: grid;
-  place-items: center;
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #27272a;
+  background: #000;
   flex-shrink: 0;
 }
 
 .brand h1 {
   margin: 0;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.2;
+  color: #ffffff;
+  letter-spacing: 0.01em;
 }
 
 .brand p {
   margin: 2px 0 0;
   font-size: 12px;
-  color: var(--muted);
+  color: #a1a1aa;
 }
 
 .topbar-right {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.topbar .storage-pill {
+  background: #18181b;
+  color: #d4d4d8;
+  border-color: #27272a;
+}
+
+.topbar .btn-secondary {
+  background: #18181b;
+  color: #ffffff;
+  border-color: #27272a;
+}
+
+.topbar .btn-secondary:hover {
+  background: #27272a;
 }
 
 .storage-pill {
@@ -153,7 +169,7 @@ textarea {
 
 .stat-card.stat-active {
   border-color: var(--primary);
-  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+  box-shadow: 0 0 0 2px rgba(9, 9, 11, 0.15);
 }
 
 .stat-top {
@@ -357,7 +373,7 @@ textarea {
 .field-group input:focus,
 .field-group select:focus,
 .field-group textarea:focus {
-  outline: 2px solid rgba(79, 70, 229, 0.25);
+  outline: 2px solid rgba(9, 9, 11, 0.16);
   border-color: var(--primary);
 }
 
@@ -955,44 +971,52 @@ textarea {
   }
 }
 
-/* Login Page */
+/* Login Page — JAC MediaLand Dark Hero */
 .login-page {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: linear-gradient(135deg, #eef2ff 0%, #f1f5f9 100%);
+  background: radial-gradient(circle at top, #18181b 0%, #050505 70%);
 }
 
 .login-card {
   width: 100%;
   max-width: 420px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
+  border: 1px solid #27272a;
+  border-radius: 20px;
   padding: 24px;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
-.login-brand {
+.login-brand-hero {
+  background: #000000;
+  border-radius: 14px;
+  padding: 18px 16px 14px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  text-align: center;
+  gap: 8px;
 }
 
-.login-brand h1 {
+.login-logo-img {
+  width: 132px;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.login-subtitle {
   margin: 0;
-  font-size: 20px;
-}
-
-.login-brand p {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--muted);
+  font-size: 12px;
+  color: #a1a1aa;
+  letter-spacing: 0.02em;
 }
 
 .input-with-icon {
