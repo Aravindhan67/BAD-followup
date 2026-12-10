@@ -14,7 +14,7 @@ export function signToken(user) {
       email: user.email,
     },
     getJwtSecret(),
-    { expiresIn: '7d' }
+    { expiresIn: '4h' }
   );
 }
 

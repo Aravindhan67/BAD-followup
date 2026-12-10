@@ -11,7 +11,9 @@ import {
 import { exportLeadsToExcel } from './utils/exportExcel.js';
 import {
   getStoredToken,
+  getStoredUser,
   setStoredToken,
+  clearSession,
   fetchCurrentUser,
   fetchHealth,
   fetchMeta,
@@ -104,17 +106,46 @@ export default function App() {
       return;
     }
 
+    const cachedUser = getStoredUser();
+    if (cachedUser) {
+      setUser(cachedUser);
+      setBdaName(cachedUser.name);
+      setAuthChecking(false);
+    }
+
     fetchCurrentUser()
       .then((data) => {
+        setStoredToken(token, data.user);
         setUser(data.user);
         setBdaName(data.user.name);
       })
-      .catch(() => {
-        setStoredToken('');
-        setUser(null);
+      .catch((err) => {
+        // Only clear session on explicit 401/403; keep session on transient network/cold-start errors
+        if (err?.status === 401 || err?.status === 403 || !cachedUser) {
+          clearSession();
+          setUser(null);
+        }
       })
       .finally(() => setAuthChecking(false));
   }, []);
+
+  // Enforce 4-hour session expiry across all browsers when tab is active or refocused
+  useEffect(() => {
+    if (!user) return;
+    const checkExpiry = () => {
+      if (!getStoredToken()) {
+        clearSession();
+        setUser(null);
+        setLeads([]);
+      }
+    };
+    const intervalId = setInterval(checkExpiry, 60 * 1000);
+    window.addEventListener('focus', checkExpiry);
+    return () => {
+      clearInterval(intervalId);
+      window.removeEventListener('focus', checkExpiry);
+    };
+  }, [user]);
 
   const loadData = useCallback(async () => {
     if (!user) return;
@@ -143,13 +174,13 @@ export default function App() {
   }, [user, loadData]);
 
   function handleLoginSuccess({ token, user: loggedInUser }) {
-    setStoredToken(token);
+    setStoredToken(token, loggedInUser);
     setUser(loggedInUser);
     setBdaName(loggedInUser.name);
   }
 
   function handleLogout() {
-    setStoredToken('');
+    clearSession();
     setUser(null);
     setLeads([]);
   }
